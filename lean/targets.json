@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215012-8A01-KrehMinimalLayerCountabilityConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\eta^k(M)$ be the size of the minimal layer after $k$ successive removals of all current minimal elements in the decimal-digit subsequence order. Kreh conjectured that the family\n$$\n\\bigl\\{M\\subseteq\\mathbb{N}_{>0} \\mid M\\text{ is infinite and }\\eta^1(M)\\leq\\eta^0(M)\\bigr\\}\n$$\nis at most countable.",
+          "title": "Kreh’s countability conjecture for the first two minimal layers",
+          "value": "The conjecture asks how many infinite sets can have a first minimal layer at least as large as the second. It connects the decimal subsequence order on individual integers to the cardinality of an entire family of sets."
+        },
+        "zh": {
+          "statement": "按十进制数字子序列关系，在每一步同时移除所有当前极小元。令 $\\eta^k(M)$ 表示执行 $k$ 次移除后剩余集合的极小元个数。克雷猜想下列集合族至多可数。\n$$\n\\bigl\\{M\\subseteq\\mathbb{N}_{>0} \\mid M\\text{ 为无限集，且 }\\eta^1(M)\\leq\\eta^0(M)\\bigr\\}.\n$$",
+          "title": "克雷关于极小元个数首步不增时的可数性猜想",
+          "value": "这个猜想问有多少个无限正整数集合，其第一层的极小元个数至少和第二层一样多。它把整数之间的十进制数字子序列关系与整个集合族的基数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Martin Kreh"
+        ],
+        "locator": "Section Five, Definition Sixteen and Conjecture Eighteen, first sentence, on page fourteen. The decimal subsequence order and minimal elements are defined in Section One, on pages one and two.",
+        "path": "README.md",
+        "prior_credit": "Martin Kreh posed the conjecture and gave the two-seed constructions in Theorem Fourteen and Examples Fifteen and Seventeen. The Trureturing formalization gives an explicit powerset injection and deduces uncountability.",
+        "revision": "dfd08f065b6f158072a56945271fcca703a58cfb",
+        "sha256": "4654fd5dee21ef23832090ee42bb06e67adf3567ff8b184d877c06989e65a3db"
+      },
+      "state": "preparing",
+      "target_digest": "a907a74ef48b2662045b5000be08a724ad9a7344a64a30d23c57c1409c776a1d"
+    }
+  }
 }
