@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $a$ and $b$, write $a\\triangleleft b$ if the usual decimal expansion of $a$ is obtained from that of $b$ by deleting zero or more digits and preserving the order of the remaining digits.",
+      "id": "decimal-subsequence",
+      "lean_fragment": "((Nat.digits 10 a).reverse).Sublist ((Nat.digits 10 b).reverse)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS(M)=\\{a\\in M\\mid \\forall b\\in M,\\ b\\triangleleft a\\Rightarrow b=a\\}.\n$$\nThe set $S(M)$ is finite.",
+      "id": "minimal-elements",
+      "lean_fragment": "{a | a ∈ M ∧ ∀ b ∈ M, digitSubseq b a → b = a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\delta^0(M)=M,\\qquad \\delta^{k+1}(M)=\\delta^k(M)\\setminus S(\\delta^k(M)),\\qquad\n\\eta^k(M)=\\lvert S(\\delta^k(M))\\rvert.\n$$\nKreh writes $\\eta(M)=\\eta^1(M)$.",
+      "id": "layers",
+      "lean_fragment": "(minimal (M \\ minimal M)).ncard ≤ (minimal M).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl\\{M\\subseteq\\mathbb{N}_{>0} \\mid M\\text{ is infinite and }\\eta^1(M)\\leq\\eta^0(M)\\bigr\\}",
+      "id": "family-domain",
+      "lean_fragment": "(∀ n ∈ M, 0 < n) ∧ M.Infinite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\eta^1(M)\\leq\\eta^0(M)",
+      "id": "layer-inequality",
+      "lean_fragment": "(minimal (M \\ minimal M)).ncard ≤ (minimal M).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\eta^k(M)$ be the size of the minimal layer after $k$ successive removals of all current minimal elements in the decimal-digit subsequence order. Kreh conjectured that the family\n$$\n\\bigl\\{M\\subseteq\\mathbb{N}_{>0} \\mid M\\text{ is infinite and }\\eta^1(M)\\leq\\eta^0(M)\\bigr\\}\n$$\nis at most countable.",
+      "id": "family-countability",
+      "lean_fragment": "Set.Countable {M : Set ℕ |",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dfd08f065b6f158072a56945271fcca703a58cfb",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses Kreh’s countability assertion for the entire family. The Trureturing Blueprint gives a refutation by encoding arbitrary subsets of the natural numbers into members of that family.",
+      "credit": "Martin Kreh proposed the countability assertion in the first sentence of Conjecture Eighteen in Minimal Sets and gave the earlier two seed constructions. Trureturing recorded the refutation by a powerset injection in its Blueprint and the corresponding Lean declaration.",
+      "motivation": "Kreh asks how large the family of infinite sets of positive integers can be when removing all current minimal elements leaves at most as many minimal elements as before. The question connects the decimal digit subsequence order on individual integers with the size of a family of sets.",
+      "statement": "Let $\\eta^k(M)$ be the size of the minimal layer after $k$ successive removals of all current minimal elements in the decimal-digit subsequence order. Kreh conjectured that the family\n$$\n\\bigl\\{M\\subseteq\\mathbb{N}_{>0} \\mid M\\text{ is infinite and }\\eta^1(M)\\leq\\eta^0(M)\\bigr\\}\n$$\nis at most countable.",
+      "title": "Kreh’s countability conjecture for the first two minimal layers"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述整个集合族的可数性。Trureturing 的蓝图给出否证，将自然数的任意子集编码为该集合族的成员。",
+      "credit": "马丁·克雷在《极小集》猜想十八第一句提出可数性断言，并在文中先给出了含有两个初始极小元的构造。Trureturing 的蓝图及对应 Lean 声明记录了利用幂集单射给出的否证。",
+      "motivation": "克雷问，在十进制数字子序列关系下，删去所有当前极小元后极小元个数没有增加的无限正整数集合，到底有多少个。这个问题把整数之间的顺序关系与整个集合族的大小联系起来。",
+      "statement": "按十进制数字子序列关系，在每一步同时移除所有当前极小元。令 $\\eta^k(M)$ 表示执行 $k$ 次移除后剩余集合的极小元个数。克雷猜想下列集合族至多可数。\n$$\n\\bigl\\{M\\subseteq\\mathbb{N}_{>0} \\mid M\\text{ 为无限集，且 }\\eta^1(M)\\leq\\eta^0(M)\\bigr\\}.\n$$",
+      "title": "克雷关于极小元个数首步不增时的可数性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215012-8A01-KrehMinimalLayerCountabilityConjecture",
+  "review_scope": {
+    "boundary_cases": "The relation permits zero deletions, and the layer comparison admits equality. Zero and finite sets are outside the family. The full positive integers also fail the layer comparison because the first two layer sizes are nine and ninety.",
+    "correspondence": {
+      "conclusion": "The collection of all qualifying sets is at most countable, as expressed by Set.Countable.",
+      "correspondence": "Reversed base ten digits give the printed order, Sublist gives the digit deletion relation, and the two ncard terms count the minimal sets after one and zero removals, respectively.",
+      "definitions": "Section One supplies the decimal subsequence order and the minimal set. Definition Sixteen starts with the original set, removes every current minimal element at each step, and counts the minimal elements of the resulting set.",
+      "hypotheses": "Each member of the family is an infinite set of positive integers whose minimal layer after one removal has size at most its initial minimal layer size.",
+      "reviewer": "site-review-beOHj2QDIC4o43qfqmMtfhI-MFbOzfy8CCQMO1uhyJo",
+      "scope": "Martin Kreh’s first sentence is the frozen proposition. The independently stated second sentence concerns eventual growth under an initial strict increase and has its own published problem number.",
+      "source_statement": "The first sentence of Conjecture Eighteen on page fourteen asserts that at most countably many infinite positive integer sets have a first peeled minimal layer no larger than the original layer."
+    },
+    "dependencies": "The target uses natural number digit lists, list sublists, set difference, infinitude, finite cardinality, and countability from Mathlib. Kreh’s finite antichain observation ensures the layer counts are finite.",
+    "domains": "The decimal relation uses usual representations of positive integers, the set variable ranges over subsets of those integers, and the layer index ranges over nonnegative integers.",
+    "nonvacuity": "Kreh’s Example Seventeen gives an infinite positive set with two original minimal elements and one after their removal. Theorem Fourteen supplies infinitely many qualifying sets.",
+    "preparer": "site-publication-dfd08f065b6f158072a56945271fcca703a58cfb",
+    "reviewer": "site-review-beOHj2QDIC4o43qfqmMtfhI-MFbOzfy8CCQMO1uhyJo",
+    "source_sha256": "4654fd5dee21ef23832090ee42bb06e67adf3567ff8b184d877c06989e65a3db",
+    "target_digest": "a907a74ef48b2662045b5000be08a724ad9a7344a64a30d23c57c1409c776a1d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Martin Kreh"
+    ],
+    "locator": "Section Five, Definition Sixteen and Conjecture Eighteen, first sentence, on page fourteen. The decimal subsequence order and minimal elements are defined in Section One, on pages one and two.",
+    "path": "README.md",
+    "prior_credit": "Martin Kreh posed the conjecture and gave the two-seed constructions in Theorem Fourteen and Examples Fifteen and Seventeen. The Trureturing formalization gives an explicit powerset injection and deduces uncountability.",
+    "revision": "dfd08f065b6f158072a56945271fcca703a58cfb",
+    "sha256": "4654fd5dee21ef23832090ee42bb06e67adf3567ff8b184d877c06989e65a3db"
+  },
+  "source_digest": "4654fd5dee21ef23832090ee42bb06e67adf3567ff8b184d877c06989e65a3db",
+  "sources": {
+    "README.md": {
+      "sha256": "4654fd5dee21ef23832090ee42bb06e67adf3567ff8b184d877c06989e65a3db"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let digitSubseq (a b : ℕ) : Prop :=\n    ((Nat.digits 10 a).reverse).Sublist ((Nat.digits 10 b).reverse)\n  let minimal (M : Set ℕ) : Set ℕ :=\n    {a | a ∈ M ∧ ∀ b ∈ M, digitSubseq b a → b = a}\n  Set.Countable {M : Set ℕ |\n    (∀ n ∈ M, 0 < n) ∧ M.Infinite ∧ (minimal (M \\ minimal M)).ncard ≤ (minimal M).ncard}\n",
+    "state": "preparing",
+    "target_digest": "a907a74ef48b2662045b5000be08a724ad9a7344a64a30d23c57c1409c776a1d"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Deleting zero digits is allowed, so a positive integer is a subsequence of its own expansion.",
+      "clause": "decimal-subsequence",
+      "conclusion": "The first list is a sublist of the second exactly when deleting digits from the second produces the first in order.",
+      "definitions": "Reversing each Mathlib digit list places its most significant digit first, as in the usual decimal expansion.",
+      "dependencies": "The digit order uses Nat.digits at base ten, List.reverse, and List.Sublist from Mathlib.",
+      "hypotheses": "Both integers are members of the positive domain whenever the relation is used for a minimal layer.",
+      "nonvacuity": "The paper’s example with one hundred thirty-four and nine hundred eighteen thousand two hundred thirty-four exhibits a proper subsequence.",
+      "quantifiers": "For any two positive integers, read the digits in the printed order and compare the two digit lists.",
+      "scope_and_credit": "Section One on pages one and two provides the relation for Kreh’s problem and credits the earlier notation context to Shallit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Self comparisons are included. An empty input has an empty layer, while the theorem concerns infinite inputs.",
+      "clause": "minimal-elements",
+      "conclusion": "An element lies in the minimal set exactly when it is a member and the only member below it is itself.",
+      "definitions": "The set comprehension expresses S of M through membership and the condition that every member below a equals a.",
+      "dependencies": "Distinct minimal strings are incomparable. The finite alphabet subsequence order gives the finite antichain fact cited by Kreh.",
+      "hypotheses": "Membership of a and the restriction on b both use the same set M. The positive domain is inherited from M.",
+      "nonvacuity": "Example Seventeen has two distinct original minimal members, one and six, according to this criterion.",
+      "quantifiers": "For every member a of the set, the test quantifies over all members b of that same set.",
+      "scope_and_credit": "Kreh defines S of M in Section One on page two. The formal comprehension applies that definition to the original and peeled sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The abbreviation eta without a superscript denotes the layer after one removal. Finite removals leave an infinite input infinite.",
+      "clause": "layers",
+      "conclusion": "The left side counts after one complete removal, and the right side counts the initial minimal layer.",
+      "definitions": "At zero the input is M. At one it is the set difference removing all of its minimal elements, and the layer count is the cardinality of the new minimal set.",
+      "dependencies": "Successive set difference and the finite minimal set observation justify the two applications of Set.ncard.",
+      "hypotheses": "The remainder is a subset of M and therefore still consists of positive integers. Its minimal layer is finite.",
+      "nonvacuity": "Example Seventeen displays an initial layer of size two and a next layer of size one.",
+      "quantifiers": "The source recursion covers every nonnegative layer index. The first sentence uses precisely zero and one.",
+      "scope_and_credit": "Definition Sixteen on page fourteen supplies the recursion and the abbreviation used in Kreh’s first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set and every finite set fail infinitude. A set containing zero fails the positivity condition.",
+      "clause": "family-domain",
+      "conclusion": "The family comprehension contains exactly the candidates satisfying the three membership conditions stated in the manuscript.",
+      "definitions": "Mathlib natural numbers include zero. The universal positivity predicate recovers Kreh’s positive integer domain.",
+      "dependencies": "The translation uses the order on natural numbers for positivity and Set.Infinite for infinitude.",
+      "hypotheses": "The conjunction requires positivity and infinitude of the same candidate set before the layer comparison is evaluated.",
+      "nonvacuity": "The infinite set displayed in Example Seventeen satisfies positivity, infinitude, and the stated comparison.",
+      "quantifiers": "The set variable ranges over all subsets of the natural numbers. Every member of a candidate set must be positive.",
+      "scope_and_credit": "Kreh excludes zero on page one and explicitly requires infinite sets in the first sentence on page fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality qualifies. Initial strict growth excludes a candidate from this family and is the premise of the adjacent sentence.",
+      "clause": "layer-inequality",
+      "conclusion": "The Lean comparison places the postremoval size on the left, as in Kreh’s eta with superscript one.",
+      "definitions": "The sizes compared are the finite cardinalities of the minimal sets of the once peeled and original sets.",
+      "dependencies": "Kreh’s finite antichain observation makes Set.ncard an ordinary finite cardinality for both operands.",
+      "hypotheses": "A candidate satisfies the comparison when its postremoval layer has at most as many elements as its initial layer.",
+      "nonvacuity": "Example Seventeen qualifies with strict decrease. The powers of ten alone give a chain with one element in each of the first two minimal layers.",
+      "quantifiers": "The inequality is tested for every candidate set M in defining membership in the exceptional family.",
+      "scope_and_credit": "The nonstrict comparison belongs to the first sentence of Kreh’s Conjecture Eighteen, interpreted using Definition Sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Set.Countable allows finite families. Theorem Fourteen in the paper already supplies infinitely many qualifying sets, consistent with the source phrasing.",
+      "clause": "family-countability",
+      "conclusion": "The positive proposition is at most countability of the whole family. Its negation is the conclusion of the fixed Trureturing theorem.",
+      "definitions": "The argument of Set.Countable is the set comprehension whose elements are themselves sets of natural numbers.",
+      "dependencies": "Mathlib Set.Countable expresses at most countability by an injective natural number encoding of the subtype.",
+      "hypotheses": "The collection is restricted to infinite sets of positive integers with first peeled layer size at most the initial size.",
+      "nonvacuity": "Theorem Fourteen and Examples Fifteen and Seventeen exhibit the layer decrease used in the motivating discussion.",
+      "quantifiers": "The conclusion quantifies over the entire collection by asserting that it admits an injection into the natural numbers.",
+      "scope_and_credit": "The original assertion belongs to Martin Kreh. Trureturing’s Blueprint Theorem One dot Two records the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "444ba3e2ad6bd3dc9c1f33cacb0b70d6a63995c4eabfd5b25b82ea116c85af86",
+  "repository": "lean4human/L4H-20261211-215012-8A01-KrehMinimalLayerCountabilityConjecture",
+  "reviewer_operation": "site-review-beOHj2QDIC4o43qfqmMtfhI-MFbOzfy8CCQMO1uhyJo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One on pages one and two defines the positive domain, the decimal digit subsequence order and the finite minimal sets. Definition Sixteen on page fourteen fixes the layer numbering and the meaning of eta without a superscript. The first sentence of Conjecture Eighteen quantifies over the family of infinite positive integer sets for which the size after one removal is at most the initial size, and asserts countability of that family. Theorem Fourteen provides infinitely many qualifying sets. The adjacent second sentence asks for divergence under strict initial growth and is tracked under its own problem number. The independently fixed Trureturing result negates precisely the first sentence.",
+  "source_digest": "4654fd5dee21ef23832090ee42bb06e67adf3567ff8b184d877c06989e65a3db",
+  "target_id": "proposition"
+}
