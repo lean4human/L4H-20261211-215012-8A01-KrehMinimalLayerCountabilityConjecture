@@ -24,6 +24,30 @@
           "value": "这个猜想问有多少个无限正整数集合，其第一层的极小元个数至少和第二层一样多。它把整数之间的十进制数字子序列关系与整个集合族的基数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The relation permits zero deletions, and the layer comparison admits equality. Zero and finite sets are outside the family. The full positive integers also fail the layer comparison because the first two layer sizes are nine and ninety.",
+        "correspondence": {
+          "conclusion": "The collection of all qualifying sets is at most countable, as expressed by Set.Countable.",
+          "correspondence": "Reversed base ten digits give the printed order, Sublist gives the digit deletion relation, and the two ncard terms count the minimal sets after one and zero removals, respectively.",
+          "definitions": "Section One supplies the decimal subsequence order and the minimal set. Definition Sixteen starts with the original set, removes every current minimal element at each step, and counts the minimal elements of the resulting set.",
+          "hypotheses": "Each member of the family is an infinite set of positive integers whose minimal layer after one removal has size at most its initial minimal layer size.",
+          "reviewer": "site-review-beOHj2QDIC4o43qfqmMtfhI-MFbOzfy8CCQMO1uhyJo",
+          "scope": "Martin Kreh’s first sentence is the frozen proposition. The independently stated second sentence concerns eventual growth under an initial strict increase and has its own published problem number.",
+          "source_statement": "The first sentence of Conjecture Eighteen on page fourteen asserts that at most countably many infinite positive integer sets have a first peeled minimal layer no larger than the original layer."
+        },
+        "dependencies": "The target uses natural number digit lists, list sublists, set difference, infinitude, finite cardinality, and countability from Mathlib. Kreh’s finite antichain observation ensures the layer counts are finite.",
+        "domains": "The decimal relation uses usual representations of positive integers, the set variable ranges over subsets of those integers, and the layer index ranges over nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "a584db02d2d732d2b4946f68dafd7adbe43f729ee0618e7b6253a868aa5c29aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "444ba3e2ad6bd3dc9c1f33cacb0b70d6a63995c4eabfd5b25b82ea116c85af86"
+        },
+        "nonvacuity": "Kreh’s Example Seventeen gives an infinite positive set with two original minimal elements and one after their removal. Theorem Fourteen supplies infinitely many qualifying sets.",
+        "preparer": "site-publication-dfd08f065b6f158072a56945271fcca703a58cfb",
+        "reviewer": "site-review-beOHj2QDIC4o43qfqmMtfhI-MFbOzfy8CCQMO1uhyJo",
+        "source_sha256": "4654fd5dee21ef23832090ee42bb06e67adf3567ff8b184d877c06989e65a3db",
+        "target_digest": "a907a74ef48b2662045b5000be08a724ad9a7344a64a30d23c57c1409c776a1d"
+      },
       "source": {
         "authors": [
           "Martin Kreh"
@@ -34,7 +58,7 @@
         "revision": "dfd08f065b6f158072a56945271fcca703a58cfb",
         "sha256": "4654fd5dee21ef23832090ee42bb06e67adf3567ff8b184d877c06989e65a3db"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a907a74ef48b2662045b5000be08a724ad9a7344a64a30d23c57c1409c776a1d"
     }
   }
